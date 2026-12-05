@@ -5,8 +5,8 @@ description: Use when spawning Paseo agents for repo tasks. A Paseo project is a
 
 # Paseo workspace hygiene
 
-Rules for any agent (Claude Code, Codex, OpenCode, Vibe, Paseo pods) doing work
-on a repo:
+Rules for any agent in a Paseo workshop doing work on a repo, whatever its
+harness:
 
 1. **A project is a repo; a workspace is per agent.** Register the repo once
    as a Paseo project — if it is not registered (or not cloned) yet, do that

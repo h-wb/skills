@@ -62,8 +62,11 @@ profile whose note fits: Explore, Build, Review.
    small defect yourself. A worker's report is a claim: before a
    decision rests on one line of it, check that line with one command.
 7. **Finish.** Commit, then push and open the pull request as the repo and
-   `paseo-workspace-hygiene` say. Report what changed, the check's result, and
-   what was skipped and why.
+   `paseo-workspace-hygiene` say. Then update the record, the workshop's last
+   rule ([Workshop](https://github.com/h-wb/handbook/blob/main/Systems/Workshop.md#the-rules)):
+   the task with the `board` skill, the pages the change made wrong with the
+   `handbook` skill. Report what changed, the check's result, and what was
+   skipped and why.
 
 ## When it fails
 
