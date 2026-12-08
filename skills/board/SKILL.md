@@ -32,6 +32,22 @@ Labels (`orbit_list_labels` gives their ids): `handbook`, `home-ops`, `pipelines
 only the owner can make; `hands-on` for a step that needs his machine, accounts or the
 NAS. To find work in one repo, list an outcome and keep the tasks with that label.
 
+## The pilot: HOMEL-43 in OpenTodo (until 2026-12-22)
+
+One outcome, `HOMEL-43`, and its steps live in OpenTodo's `Build` workspace, not in
+Orbit; Orbit's HOMEL-43 only points there. Tools `opentodo-build_*`, behind the same
+gateway (`find_tool` with the keyword `opentodo`). Use them for that outcome only, and
+Orbit for every other.
+
+- The project is `HOMEL-43 · <title>`; each step is a task titled `HOMEL-<n> · <title>`,
+  with the description as on Orbit ("Done when:", the pull requests).
+- Status is the section: `Todo`, `In progress`, `Backlog`, `Done` (a finished step is
+  also completed). The labels are the same names, in that workspace.
+- A new step gets no number: its title is the outcome it serves, a dot, and what will
+  be true. A pull request then names it by that title.
+- The owner's steps are assigned to them and start with "Your step", as on Orbit.
+- Nothing private goes there, as on Orbit. The private side reads it and never writes it.
+
 ## Read it without loading it
 
 - Never list the whole project: it is too long for one answer and paging repeats the
