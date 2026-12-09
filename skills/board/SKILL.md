@@ -24,9 +24,12 @@ Orbit.
 
 ## How it is laid out
 
-- A project per outcome, titled `HOMEL-<n> · <title>`, under the parent project
-  `Build board`. Its note says what it is for ("Done when:").
-- A step is a task titled `HOMEL-<n> · <title>`; a step's own steps are its subtasks.
+- Under the parent project `Build board`: a project per outcome, named by what will be
+  true (`Close the security audit`), its note starting "Done when:"; and three areas
+  that never finish (`Warehouse`, `Upkeep`, `Ideas`), OpenTodo projects in `area` mode.
+- A step is a task titled `<n> · <title>` (`39 · Make kanidm the only login`); a step's
+  own steps are its subtasks. Elsewhere it is written `HOMEL-<n>`, and its description
+  carries that form, so a search finds it.
 - Its section is its status: `Todo` (can be done now), `In progress` (being worked on;
   at most three outcomes at once), `Backlog` (waiting on an earlier step, or parked),
   `Done` (a finished step is also completed).
@@ -51,9 +54,10 @@ Orbit.
 - A task is an outcome. Title: what will be true, starting with a verb. Description
   starts with "Done when:" and lists its pull requests.
 - A new step goes in the project of the outcome it serves, in its section, with its
-  labels. It gets no number of its own: its title is the outcome's `HOMEL-<n>`, a dot,
-  and what will be true; a pull request then names it by that title.
-- A new idea goes in `HOMEL-91 · Ideas, parked`, one line, Backlog. Do not start it.
+  labels. Its number is the `Next number:` line in the note of `Build board`:
+  title it `<n> · <what will be true>`, end its description with `HOMEL-<n>`, and raise
+  that line by one in the same step (`opentodo-build_update_project` with the whole note).
+- A new idea goes in `Ideas`, one line, Backlog, numbered the same way. Do not start it.
 - A new outcome needs a project, and a project the build account creates is shared with
   nobody: ask the owner to share it, or to create it (with the four sections, shared
   with the build account as editor).
