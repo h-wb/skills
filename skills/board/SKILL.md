@@ -1,6 +1,6 @@
 ---
 name: board
-description: Use when work is started, finished, found or parked on the homelab, the assistant or these repos, or when asked what is in progress or waiting on the owner. Reads and updates the build board (Orbit, tasks HOMEL-<n>) through the tool gateway without pulling the whole board.
+description: Use when work is started, finished, found or parked on the homelab, the assistant or these repos, or when asked what is in progress or waiting on the owner. Reads and updates the build board (OpenTodo's Build workspace, tasks HOMEL-<n>) through the tool gateway without pulling the whole board.
 ---
 
 # The build board
@@ -11,46 +11,54 @@ nothing private is ever written here.
 
 ## Reach it
 
-Tools `orbit_*`, behind the tool gateway (see the `tool-gateway` skill): find them with
-`find_tool` and the keyword `orbit`. The general gateway lists them all. The private and assistant gateways list only the read tools (`get_task`, `list_tasks`, `list_task_statuses`, `list_labels`, `get_me`) and send a token that cannot write: a private agent must not write a general place. If you have no
-`orbit_*` tool, say so; do not keep the task list somewhere else.
+The board is OpenTodo's `Build` workspace. Tools `opentodo-build_*`, behind the tool
+gateway (see the `tool-gateway` skill): find them with `find_tool` and the keyword
+`opentodo-build`. They are OpenTodo signed in as the build account, a member of the
+board's projects only. The general gateway lists them all. The private and assistant
+gateways list only the read tools (`get_task`, `list_tasks`, `search_tasks`,
+`list_projects`, `list_workspaces`): a private agent must not write a general place. If
+you have no `opentodo-build_*` tool, say so; do not keep the task list somewhere else.
 
-Project Homelab: `01a20b1d-1555-72d7-8277-76cfb9212e3e`. A task's status comes back as an id:
+Orbit held the board until 2026-12-09. Its tasks there only point to Build; never write
+Orbit.
 
-| Status id ends in | Status | Means |
-| --- | --- | --- |
-| `0ded73a75c10` | Backlog | Waiting on an earlier step, or parked |
-| `0dee90feea86` | Todo | Can be done now |
-| `0defbef9ca89` | In Progress | Being worked on; at most three outcomes |
-| `0df0be67655d` | Done | |
+## How it is laid out
 
-Assigned to the owner: his step, and its description starts with "Your step" (the assistant's
-briefing finds his steps by it). Not assigned: an agent's.
-
-Labels (`orbit_list_labels` gives their ids): `handbook`, `home-ops`, `pipelines`,
-`dotfiles` for the repo the work lands in, every one that applies; `decision` for a choice
-only the owner can make; `hands-on` for a step that needs his machine, accounts or the
-NAS. To find work in one repo, list an outcome and keep the tasks with that label.
+- A project per outcome, titled `HOMEL-<n> · <title>`, under the parent project
+  `Build board`. Its note says what it is for ("Done when:").
+- A step is a task titled `HOMEL-<n> · <title>`; a step's own steps are its subtasks.
+- Its section is its status: `Todo` (can be done now), `In progress` (being worked on;
+  at most three outcomes at once), `Backlog` (waiting on an earlier step, or parked),
+  `Done` (a finished step is also completed).
+- Assigned to the owner: his step, and its description starts with "Your step" (the
+  assistant's briefing finds his steps by it). Not assigned: an agent's.
+- Labels, by name: `handbook`, `home-ops`, `pipelines` (the miroir repo), `dotfiles` for
+  the repo the work lands in, every one that applies; `decision` for a choice only the
+  owner can make; `hands-on` for a step that needs his machine, accounts or the NAS.
 
 ## Read it without loading it
 
-- Never list the whole project: it is too long for one answer and paging repeats the
-  first page.
-- One task: `orbit_get_task` with `HOMEL-<n>`.
-- One outcome and its steps: `orbit_list_tasks` with `parent_task_id`.
-- The outcomes are the tasks with no parent: warehouse work (`HOMEL-1`, `2`, `3`, `106`),
-  pages and handbook (`17`), security (`31`), the aware assistant (`43`), the AI setup
-  (`54`), upkeep (`68`), the organisation setup (`69`), ideas (`91`).
+- Never list the whole workspace in one answer.
+- The outcomes: `opentodo-build_list_projects` with `workspace: "Build"`.
+- One outcome's steps: `opentodo-build_list_tasks` with its `project_id`.
+- One task: `opentodo-build_search_tasks` with `query: "HOMEL-<n>"` and
+  `workspace: "Build"`, then `opentodo-build_get_task` with its id for the whole
+  description and subtasks.
+- Work in one repo: `opentodo-build_list_tasks` with `label`, within a project.
 
 ## Write it
 
 - A task is an outcome. Title: what will be true, starting with a verb. Description
   starts with "Done when:" and lists its pull requests.
-- A new task goes under the outcome it serves (`parent_task_id`), with its labels (`label_ids`). A new idea goes under
-  `HOMEL-91`, one line, Backlog. Do not start it.
-- `orbit_update_task` needs `expected_version` from a fresh read, and `parent_task_id`
-  sent again every time, or the task is detached from its outcome. `label_ids` replaces
-  the labels: send them all, or leave the field out.
+- A new step goes in the project of the outcome it serves, in its section, with its
+  labels. It gets no number of its own: its title is the outcome's `HOMEL-<n>`, a dot,
+  and what will be true; a pull request then names it by that title.
+- A new idea goes in `HOMEL-91 · Ideas, parked`, one line, Backlog. Do not start it.
+- A new outcome needs a project, and a project the build account creates is shared with
+  nobody: ask the owner to share it, or to create it (with the four sections, shared
+  with the build account as editor).
+- Change a status by moving the task to that section (`opentodo-build_move_tasks` with
+  `section_id`); a finished step also gets `opentodo-build_complete_tasks`.
 - A pull request names its task (`HOMEL-17`) in its description, and the task lists the
   pull request.
 - Close a task only after a reviewed merge or the owner's yes. Before closing, do the
