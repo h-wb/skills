@@ -32,7 +32,7 @@ Orbit.
   `Done` (a finished step is also completed).
 - Assigned to the owner: his step, and its description starts with "Your step" (the
   assistant's briefing finds his steps by it). Not assigned: an agent's.
-- Labels, by name: `handbook`, `home-ops`, `pipelines` (the miroir repo), `dotfiles` for
+- Labels, by name: `handbook`, `home-ops`, `miroir`, `dotfiles` for
   the repo the work lands in, every one that applies; `decision` for a choice only the
   owner can make; `hands-on` for a step that needs his machine, accounts or the NAS.
 
