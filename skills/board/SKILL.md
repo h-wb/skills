@@ -60,6 +60,7 @@ Orbit.
   title it `<n> · <what will be true>`, end its description with `HOMEL-<n>`, and raise
   that line by one in the same step (`opentodo-build_update_project` with the whole note).
 - A new idea goes in `Ideas`, one line, Backlog, numbered the same way. Do not start it.
+- Starting a step that has no number: number it first, as above.
 - A new outcome needs a project, and a project the build account creates is shared with
   nobody: ask the owner to share it, or to create it (with the four sections, shared
   with the build account as editor).
@@ -83,6 +84,5 @@ The private workshops read only. The assistant writes, as in [Write it](#write-i
 - New steps and ideas in existing outcomes, comments on progress with pull request
   links, status moves, and completing a step after a reviewed merge.
 - Never an owner's step ("Your step"), a project, or trash. It has no project tools, so
-  it cannot raise `Next number:`: its new steps go in unnumbered, for the owner or a
-  workshop agent to number.
+  it cannot raise `Next number:`: its new steps and ideas go in unnumbered.
 - Every write gets a one-line report in the chat.
