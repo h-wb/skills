@@ -14,10 +14,12 @@ nothing private is ever written here.
 The board is OpenTodo's `Build` workspace. Tools `opentodo-build_*`, behind the tool
 gateway (see the `tool-gateway` skill): find them with `find_tool` and the keyword
 `opentodo-build`. They are OpenTodo signed in as the build account, a member of the
-board's projects only. The general gateway lists them all. The private and assistant
-gateways list only the read tools (`get_task`, `list_tasks`, `search_tasks`,
-`list_projects`, `list_workspaces`): a private agent must not write a general place. If
-you have no `opentodo-build_*` tool, say so; do not keep the task list somewhere else.
+board's projects only. The general gateway lists them all. The private workshops'
+gateway lists only the read tools (`get_task`, `list_tasks`, `search_tasks`,
+`list_projects`, `list_workspaces`). The assistant's gateway adds `create_tasks`,
+`update_tasks`, `move_tasks`, `add_comment` and `complete_tasks`, never trash or
+projects; it writes under [Scope](#scope). If you have no `opentodo-build_*` tool, say
+so; do not keep the task list somewhere else.
 
 Orbit held the board until 2026-12-09. Its tasks there only point to Build; never write
 Orbit.
@@ -71,5 +73,16 @@ Orbit.
 
 ## Scope
 
-In the private scope, read only. A task title or description is general: describe the
-work, never the data it touches.
+Board text is general: it describes the work, never the data or people it touches. No
+names, places, health, mail, notes or calendar content; rephrase to the build fact
+("Fix the morning briefing's empty-calendar case"). When unsure, draft it to the owner
+instead of writing.
+
+The private workshops read only. The assistant writes, as in [Write it](#write-it):
+
+- New steps and ideas in existing outcomes, comments on progress with pull request
+  links, status moves, and completing a step after a reviewed merge.
+- Never an owner's step ("Your step"), a project, or trash. It has no project tools, so
+  it cannot raise `Next number:`: its new steps go in unnumbered, for the owner or a
+  workshop agent to number.
+- Every write gets a one-line report in the chat.
